@@ -207,3 +207,34 @@ docker compose down
 ```
 
 컨테이너를 지워도 코드는 그대로 남습니다.
+
+
+# 트리 기반 앙상블 모델의 최적 분할점 탐색 알고리즘 비교
+
+## 1. 프로젝트 개요
+동일한 이진 분류 문제에서 의사결정 나무의 최적 분할점(Split Point)을 탐색하는 세 가지 알고리즘을 동일 조건으로 비교합니다.
+* **XGBoost (`tree_method="exact"`):** Exact Greedy 알고리즘 (모든 후보 분할점 전수 탐색)
+* **LightGBM:** Histogram-based 알고리즘 (연속형 변수를 Bin으로 이산화 후 탐색)
+* **CatBoost:** Oblivious Tree (대칭 트리 구조 및 범주형 Ordered Target Encoding)
+
+## 2. 본인 코드와 외부 라이브러리 구분
+* **외부 라이브러리:** 트리 분할 탐색 및 학습 알고리즘 본체 (`xgboost`, `lightgbm`, `catboost`), 데이터 생성 보조 및 평가지표 (`scikit-learn`), 메모리 측정 (`psutil`), 시각화 (`matplotlib`)
+* **본인 작성 코드:**
+  * `src/dataset.py`: 시드 고정 연속형 배가 실험 데이터 및 범주형 편향 데이터 생성 파이프라인
+  * `src/benchmark.py`: 3개 모델 하이퍼파라미터 통제, 반복 실행 시간 측정, 배가 비율 계산, 격리 서브프로세스 기반 RSS 최대 메모리 측정
+  * `src/plot_results.py`: 측정 결과 CSV 기반 분석 그래프 4종 자동 생성
+
+## 3. 실행 방법 (재현 절차)
+
+```bash
+# 1. 필수 패키지 설치
+pip install -r requirements.txt
+
+# 2. 빠른 정상 동작 확인 (약 15초 소요)
+python3 src/benchmark.py --quick
+
+# 3. 본 실험 전체 실행 (결과 CSV 저장 및 콘솔 표 출력)
+python3 src/benchmark.py
+
+# 4. 보고서용 그래프 생성 (results/*.png)
+python3 src/plot_results.py
