@@ -71,3 +71,10 @@ source .venv/bin/activate
 # 4) pip 업그레이드 및 필수 패키지 설치
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+
+#5) 실행
+cd /work/project
+python src/benchmark.py --quick
+python src/benchmark.py
+python src/plot_results.py
+cat results/benchmark_summary.csv
