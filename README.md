@@ -4,9 +4,9 @@
 
 ---
 
-## 📌 저장소 구성 및 읽는 법 (채점자 안내)
+## 저장소 구성 및 읽는 법 (채점자 안내)
 
-이 저장소는 수업 실습 템플릿(`lec-algorithm/algorithm-env`)을 기반으로 생성되었으며, **개인프로젝트 파일은 모두 `project/` 폴더 안에 독립적으로 정리**되어 있습니다.
+이 저장소는 수업 실습 템플릿(`lec-algorithm/algorithm-env`)을 기반으로 생성되었으며, **최종 개인프로젝트 파일은 모두 `project/` 폴더 안에 독립적으로 정리**되어 있습니다.
 
 | 경로 | 용도 | 개인프로젝트 평가 대상 |
 | :--- | :--- | :---: |
@@ -54,12 +54,20 @@
 
 ## 3. 실행 및 재현 방법
 
-GitHub Codespaces(`algorithm-env` 컨테이너) 또는 Python 3.10+ 환경에서 먼저 `project/` 디렉터리로 이동한 뒤 아래 순서대로 실행합니다.
+GitHub Codespaces 및 수업 Docker 컨테이너(`algorithm-env`, Debian 기반 Python 3.13)에서 재현할 수 있습니다. `requirements.txt`와 모듈 경로가 `project/` 기준으로 구성되어 있으므로 **반드시 저장소 최상위(`/work`)에서 `project/`로 먼저 이동한 뒤** 실행합니다.
 
-### 1단계: `project/` 이동 및 패키지 설치
+### 1단계: `project/` 이동 및 가상환경·패키지 설치 (권장)
 ```bash
+# 1) requirements.txt가 위치한 project 폴더로 이동
 cd project
+
+# 2) Debian 기본 컨테이너에 없는 venv/pip 설치 (일반 로컬 환경에서는 생략 가능)
+apt-get update && apt-get install -y python3-venv python3-pip
+
+# 3) 가상환경 생성 및 활성화
 python3 -m venv .venv
 source .venv/bin/activate
+
+# 4) pip 업그레이드 및 필수 패키지 설치
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
