@@ -24,7 +24,7 @@ PROJECT_ROOT = CURRENT_DIR.parent
 RESULTS_DIR = PROJECT_ROOT / "results"
 sys.path.insert(0, str(CURRENT_DIR))
 
-from dataset import load_scenario_data  # noqa: E402
+from project.src.dataset import load_scenario_data  # noqa: E402
 
 warnings.filterwarnings("ignore")
 

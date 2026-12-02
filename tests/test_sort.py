@@ -10,7 +10,7 @@ from pathlib import Path
 # src/를 import 경로에 넣는다. 패키지로 만들지 않아도 되도록.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from sort import bubble_sort  # noqa: E402
+from project.src.sort import bubble_sort  # noqa: E402
 
 
 class TestBubbleSort(unittest.TestCase):
